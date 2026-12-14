@@ -77,3 +77,60 @@ add_filter(
 	10,
 	4
 );
+
+/* Tautan "Cek update" di baris Hub pada halaman Plugins. */
+add_filter(
+	'plugin_action_links_' . plugin_basename( TPH_FILE ),
+	function ( $links ) {
+		if ( current_user_can( 'update_plugins' ) ) {
+			$url = wp_nonce_url( admin_url( 'admin-post.php?action=tph_check_self' ), 'tph_check_self' );
+			$links[] = '<a href="' . esc_url( $url ) . '">Cek update</a>';
+		}
+		return $links;
+	},
+	20
+);
+
+add_action(
+	'admin_post_tph_check_self',
+	function () {
+		if ( ! current_user_can( 'update_plugins' ) ) {
+			wp_die( 'Tidak diizinkan.' );
+		}
+		check_admin_referer( 'tph_check_self' );
+		$info = tph_release( TPH_REPO, true );
+		delete_site_transient( 'update_plugins' );
+		wp_update_plugins();
+		if ( ! empty( $info['error'] ) ) {
+			$r = array( 'tph_self' => 'error' );
+		} elseif ( version_compare( $info['version'], TPH_VER, '>' ) ) {
+			$r = array( 'tph_self' => 'update', 'tph_ver' => rawurlencode( $info['version'] ) );
+		} else {
+			$r = array( 'tph_self' => 'ok' );
+		}
+		$back = wp_get_referer() ? wp_get_referer() : admin_url( 'plugins.php' );
+		wp_safe_redirect( add_query_arg( $r, remove_query_arg( array( 'tph_self', 'tph_ver' ), $back ) ) );
+		exit;
+	}
+);
+
+add_action(
+	'admin_notices',
+	function () {
+		if ( empty( $_GET['tph_self'] ) || ! current_user_can( 'update_plugins' ) ) { // phpcs:ignore
+			return;
+		}
+		$s    = sanitize_key( $_GET['tph_self'] ); // phpcs:ignore
+		$v    = sanitize_text_field( wp_unslash( $_GET['tph_ver'] ?? '' ) ); // phpcs:ignore
+		$base = plugin_basename( TPH_FILE );
+		if ( 'update' === $s ) {
+			$url = wp_nonce_url( self_admin_url( 'update.php?action=upgrade-plugin&plugin=' . rawurlencode( $base ) ), 'upgrade-plugin_' . $base );
+			echo '<div class="notice notice-warning"><p><strong>TXDVIL Plugin Hub ' . esc_html( $v ) . '</strong> tersedia (terpasang ' . esc_html( TPH_VER ) . '). <a class="button button-primary" href="' . esc_url( $url ) . '">Perbarui sekarang</a></p></div>';
+		} elseif ( 'ok' === $s ) {
+			echo '<div class="notice notice-success is-dismissible"><p>TXDVIL Plugin Hub sudah versi terbaru (' . esc_html( TPH_VER ) . ').</p></div>';
+		} else {
+			$info = tph_release( TPH_REPO );
+			echo '<div class="notice notice-error"><p>Gagal cek update TXDVIL Plugin Hub: ' . esc_html( $info['error'] ?? 'tidak bisa menghubungi GitHub' ) . '</p></div>';
+		}
+	}
+);

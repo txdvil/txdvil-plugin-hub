@@ -3,7 +3,7 @@
  * Plugin Name:       TXDVIL Plugin Hub
  * Plugin URI:        https://github.com/txdvil/txdvil-plugin-hub
  * Description:       Katalog plugin TXDVIL di GitHub. Pilih plugin yang mau dipasang atau diperbarui langsung dari GitHub Releases, tanpa upload zip.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 5.5
  * Requires PHP:      7.4
  * Author:            TXDVIL
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TPH_VER', '1.1.0' );
+define( 'TPH_VER', '1.2.0' );
 define( 'TPH_FILE', __FILE__ );
 define( 'TPH_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TPH_URL', plugin_dir_url( __FILE__ ) );
