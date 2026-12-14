@@ -1,0 +1,20 @@
+.tph-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.tph-toolbar label { margin-right: 8px; }
+#tph-progress { font-weight: 600; margin-left: 6px; }
+.tph-table .tph-name p.description { margin: 2px 0 4px; }
+.tph-group { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 3px; background: #f0f0f1; color: #50575e; font-size: 11px; line-height: 18px; }
+.tph-badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; line-height: 20px; white-space: nowrap; }
+.tph-none { background: #f0f0f1; color: #50575e; }
+.tph-update { background: #fcf0c3; color: #6b4e00; }
+.tph-ok { background: #d1f0d9; color: #0a5c26; }
+.tph-off { background: #e5ecf6; color: #1d3a63; }
+.tph-unknown { background: #fbe0e0; color: #8a1f1f; }
+.tph-err { color: #b32d2e; margin: 4px 0 0; }
+.tph-msg { color: #0a5c26; margin: 4px 0 0; }
+.tph-actions .button { margin: 0 4px 4px 0; }
+.tph-actions .spinner { float: none; margin: 4px 0 0 4px; }
+.tph-working { opacity: .6; }
+.tph-done { background: #f0faf3 !important; }
+.tph-hidden { display: none; }
+.tph-settings { margin-top: 24px; }
+.tph-settings summary { cursor: pointer; font-weight: 600; }

@@ -1,0 +1,92 @@
+{
+  "plugins": [
+    {
+      "repo": "txdvil/gwigwi-paraphraser",
+      "folder": "gwigwi-paraphraser",
+      "file": "gwigwi-paraphraser.php",
+      "name": "GwiGwi Paraphraser",
+      "group": "Situs media",
+      "description": "Parafrase siaran pers (PDF/DOCX, Gmail, YouTube) dengan AI, lalu isi judul, konten, tag dan meta SEO."
+    },
+    {
+      "repo": "txdvil/shopee-affiliate",
+      "folder": "shopee-auto-linker",
+      "file": "shopee-auto-linker.php",
+      "name": "Shopee Auto Affiliate Linker",
+      "group": "Situs media",
+      "description": "Menautkan nama produk di artikel ke link affiliate Shopee, plus generator artikel AI dan pelacakan klik."
+    },
+    {
+      "repo": "txdvil/gwigwi-social-card",
+      "folder": "gwigwi-social-card",
+      "file": "gwigwi-social-card.php",
+      "name": "GwiGwi Social Card",
+      "group": "Situs media",
+      "description": "Membuat gambar post, carousel dan story dari artikel, lalu mengirimnya ke n8n untuk diposting ke media sosial."
+    },
+    {
+      "repo": "txdvil/anti-scraper-guard",
+      "folder": "anti-scraper-guard",
+      "file": "anti-scraper-guard.php",
+      "name": "Anti Scraper Guard",
+      "group": "Situs media",
+      "description": "Mempersulit pencurian artikel lewat RSS, REST API, bot dan copy-paste. Plus IndexNow dan watermark gambar."
+    },
+    {
+      "repo": "txdvil/autonime",
+      "folder": "autonime",
+      "file": "autonime.php",
+      "name": "Automatic Import Anime",
+      "group": "Situs media",
+      "description": "Impor anime dari AniList, dengan Auto Import terjadwal (hasil masuk sebagai Draft)."
+    },
+    {
+      "repo": "txdvil/gphotos-album-gallery",
+      "folder": "gphotos-album-gallery",
+      "file": "gphotos-album-gallery.php",
+      "name": "GPhotos Album Gallery",
+      "group": "Umum",
+      "description": "Menampilkan semua foto dari link album Google Photos di post, dengan tampilan justified dan lightbox."
+    },
+    {
+      "repo": "txdvil/warta-wa",
+      "folder": "warta-wa",
+      "file": "warta-wa.php",
+      "name": "Warta dari WhatsApp",
+      "group": "Gereja",
+      "description": "Tempel teks warta jemaat dari grup WhatsApp, langsung jadi halaman warta yang rapi."
+    },
+    {
+      "repo": "txdvil/undangan-gkkkj",
+      "folder": "undangan-gkkkj",
+      "file": "undangan-gkkkj.php",
+      "name": "Undangan Digital HUT ke-50 GKKKJ",
+      "group": "Gereja",
+      "description": "Halaman undangan Elementor dengan RSVP, ucapan & doa, hitung mundur, musik dan link nama tamu."
+    },
+    {
+      "repo": "txdvil/uniq-form",
+      "folder": "uniq-form",
+      "file": "uniq-form.php",
+      "name": "UNIQ Form by PXA",
+      "group": "Sekolah",
+      "description": "Form pendaftaran siswa: simpan ke Google Sheet, kirim email dan notifikasi WhatsApp."
+    },
+    {
+      "repo": "txdvil/gwi-tagihan",
+      "folder": "gwi-tagihan",
+      "file": "gwi-tagihan.php",
+      "name": "GwiTagihan",
+      "group": "Umum",
+      "description": "Plugin tagihan."
+    },
+    {
+      "repo": "txdvil/txdvil-plugin-hub",
+      "folder": "txdvil-plugin-hub",
+      "file": "txdvil-plugin-hub.php",
+      "name": "TXDVIL Plugin Hub",
+      "group": "Umum",
+      "description": "Plugin ini sendiri: katalog untuk memasang dan memperbarui plugin TXDVIL dari GitHub."
+    }
+  ]
+}
