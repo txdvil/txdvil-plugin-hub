@@ -95,6 +95,7 @@ function tph_render_row( $p, $s, $msg = '' ) {
 			<?php if ( $s['installed'] && ! $s['active'] ) : ?>
 				<button type="button" class="button" data-op="activate" data-activate="1">Aktifkan</button>
 			<?php endif; ?>
+			<button type="button" class="button-link tph-check" data-op="check" data-activate="0">Cek update</button>
 		</td>
 	</tr>
 	<?php
@@ -113,7 +114,7 @@ function tph_render_page() {
 	?>
 	<div class="wrap tph-wrap">
 		<h1 class="wp-heading-inline">TXDVIL Plugin Hub</h1>
-		<a class="page-title-action" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=tph_refresh' ), 'tph_refresh' ) ); ?>">Cek ulang GitHub</a>
+		<a class="page-title-action" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=tph_refresh' ), 'tph_refresh' ) ); ?>">Cek update semua</a>
 		<hr class="wp-header-end">
 
 		<?php if ( 'refreshed' === $notice ) : ?>
@@ -222,15 +223,32 @@ add_action(
 		$repo     = sanitize_text_field( wp_unslash( $_POST['repo'] ?? '' ) );
 		$op       = sanitize_key( $_POST['op'] ?? '' );
 		$activate = ! empty( $_POST['activate'] ) && '0' !== $_POST['activate'];
-		if ( ! in_array( $op, array( 'install', 'update', 'activate' ), true ) ) {
+		if ( ! in_array( $op, array( 'install', 'update', 'activate', 'check' ), true ) ) {
 			wp_send_json_error( array( 'message' => 'Aksi tidak dikenal.' ), 400 );
 		}
-		@set_time_limit( 300 ); // phpcs:ignore
-		$r   = tph_run( $repo, $op, $activate );
 		$cat = tph_catalog();
 		if ( ! isset( $cat[ $repo ] ) ) {
 			wp_send_json_error( array( 'message' => 'Plugin tidak ada di katalog.' ), 400 );
 		}
+		if ( 'check' === $op ) {
+			// Ambil ulang rilis terbaru plugin ini saja dari GitHub.
+			$s = tph_status( $cat[ $repo ], true );
+			if ( $s['installed'] ) {
+				delete_site_transient( 'update_plugins' ); // halaman Plugins ikut memeriksa ulang.
+			}
+			if ( $s['error'] ) {
+				$msg = 'Gagal cek: ' . $s['error'];
+			} elseif ( 'update' === $s['state'] ) {
+				$msg = 'Versi ' . $s['latest'] . ' tersedia.';
+			} elseif ( 'ok' === $s['state'] ) {
+				$msg = 'Sudah versi terbaru.';
+			} else {
+				$msg = 'Versi terbaru di GitHub: ' . $s['latest'] . '.';
+			}
+			wp_send_json_success( array( 'row' => tph_render_row( $cat[ $repo ], $s, $msg ) ) );
+		}
+		@set_time_limit( 300 ); // phpcs:ignore
+		$r = tph_run( $repo, $op, $activate );
 		$s = tph_status( $cat[ $repo ] );
 		if ( is_wp_error( $r ) ) {
 			$msg = implode( ' ', (array) $r->get_error_messages() );

@@ -107,6 +107,18 @@
 			return;
 		}
 		var repo = b.closest( 'tr' ).getAttribute( 'data-repo' );
+		if ( b.getAttribute( 'data-op' ) === 'check' ) {
+			setBusy( true );
+			progress.textContent = '';
+			run( repo, 'check', false ).then( function () {
+				var r = rowOf( repo );
+				if ( r ) {
+					r.classList.remove( 'tph-done' );
+				}
+				setBusy( false );
+			} );
+			return;
+		}
 		runMany( [ { repo: repo, op: b.getAttribute( 'data-op' ), activate: b.getAttribute( 'data-activate' ) === '1' } ] );
 	} );
 

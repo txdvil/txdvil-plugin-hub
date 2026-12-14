@@ -7,13 +7,13 @@ Plugin WordPress untuk memasang dan memperbarui plugin TXDVIL langsung dari GitH
 1. Pasang plugin ini sekali di setiap website (upload `txdvil-plugin-hub.zip` dari halaman Releases).
 2. Buka **Plugins → Plugin Hub**.
 3. Centang plugin yang dibutuhkan website itu, lalu klik **Pasang & aktifkan yang dicentang**.
-4. Kalau ada versi baru, klik **Perbarui semua yang ada update**.
+4. Untuk satu plugin saja, klik **Cek update** di barisnya. Untuk semua sekaligus, klik **Cek update semua** di atas. Lalu klik **Perbarui** di baris yang ada update, atau **Perbarui semua yang ada update**.
 
 Hub mengenali plugin yang sudah terpasang walau nama foldernya berbeda (cocok lewat nama file utama), dan menimpanya di folder yang sama. Plugin yang aktif tetap aktif setelah diperbarui.
 
 ## Menambah plugin ke katalog
 
-Edit `catalog.json` di repo ini. Semua website membaca katalog terbaru dari GitHub (cache 12 jam, atau klik **Cek ulang GitHub**), jadi tidak perlu merilis ulang Hub.
+Edit `catalog.json` di repo ini. Semua website membaca katalog terbaru dari GitHub (cache 12 jam, atau klik **Cek update semua**), jadi tidak perlu merilis ulang Hub.
 
 ```json
 {

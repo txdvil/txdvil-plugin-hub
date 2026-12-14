@@ -18,3 +18,4 @@
 .tph-hidden { display: none; }
 .tph-settings { margin-top: 24px; }
 .tph-settings summary { cursor: pointer; font-weight: 600; }
+.tph-actions .tph-check { display: block; margin-top: 2px; }
