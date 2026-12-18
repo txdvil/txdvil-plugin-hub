@@ -103,6 +103,22 @@
       "name": "GwiGwi Uji Baterai",
       "group": "Situs media",
       "description": "Tabel data uji baterai HP (SoT, gaming, charging) dengan metodologi, schema Dataset dan CSV. Data bisa diambil dari video YouTube GwiGwi. Butuh GwiGwi Paraphraser."
+    },
+    {
+      "repo": "txdvil/txsl-panel",
+      "folder": "txsl-panel",
+      "file": "txsl-panel.php",
+      "name": "Status Layanan – Panel",
+      "group": "Pengelola",
+      "description": "Panel pusat status layanan website klien: jatuh tempo, peringatan, masa tenggang, tangguhkan/buka, tandai lunas. Pasang hanya di website Anda sendiri."
+    },
+    {
+      "repo": "txdvil/status-layanan",
+      "folder": "status-layanan",
+      "file": "status-layanan.php",
+      "name": "Status Layanan",
+      "group": "Klien",
+      "description": "Untuk website klien: mengikuti status kontrak dari panel. Bila belum diperpanjang lewat masa tenggang, pengunjung melihat halaman ditangguhkan sementara (503)."
     }
   ]
 }
