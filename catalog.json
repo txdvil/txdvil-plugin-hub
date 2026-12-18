@@ -81,6 +81,14 @@
       "description": "Plugin tagihan."
     },
     {
+      "repo": "txdvil/kailo-pks",
+      "folder": "kailo-pks",
+      "file": "kailo-pks.php",
+      "name": "Kailo PKS",
+      "group": "Bisnis",
+      "description": "Draf PKS Kailo Warehouse, portal klien untuk isi data dan tanda tangan elektronik, PDF dengan alur e-Meterai, dan pengingat masa berlaku kontrak."
+    },
+    {
       "repo": "txdvil/txdvil-plugin-hub",
       "folder": "txdvil-plugin-hub",
       "file": "txdvil-plugin-hub.php",
