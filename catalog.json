@@ -95,6 +95,14 @@
       "name": "TXDVIL Plugin Hub",
       "group": "Umum",
       "description": "Plugin ini sendiri: katalog untuk memasang dan memperbarui plugin TXDVIL dari GitHub."
+    },
+    {
+      "repo": "txdvil/gwigwi-uji-baterai",
+      "folder": "gwigwi-uji-baterai",
+      "file": "gwigwi-uji-baterai.php",
+      "name": "GwiGwi Uji Baterai",
+      "group": "Situs media",
+      "description": "Tabel data uji baterai HP (SoT, gaming, charging) dengan metodologi, schema Dataset dan CSV. Data bisa diambil dari video YouTube GwiGwi. Butuh GwiGwi Paraphraser."
     }
   ]
 }
