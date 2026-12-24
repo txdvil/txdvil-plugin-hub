@@ -22,7 +22,7 @@
       "file": "gwigwi-social-card.php",
       "name": "GwiGwi Social Card",
       "group": "Situs media",
-      "description": "Membuat gambar post, carousel dan story dari artikel, lalu mengirimnya ke n8n untuk diposting ke media sosial."
+      "description": "Membuat gambar post, carousel dan story dari artikel, lalu mempostingnya ke Instagram, Threads, Facebook (n8n) serta TikTok & Pinterest (Zernio)."
     },
     {
       "repo": "txdvil/anti-scraper-guard",
