@@ -119,6 +119,14 @@
       "name": "Status Layanan",
       "group": "Klien",
       "description": "Untuk website klien: mengikuti status kontrak dari panel. Bila belum diperpanjang lewat masa tenggang, pengunjung melihat halaman ditangguhkan sementara (503)."
+    },
+    {
+      "repo": "txdvil/konektor-artikel",
+      "folder": "konektor-artikel",
+      "file": "konektor-artikel.php",
+      "name": "Konektor Artikel Claude",
+      "group": "Umum",
+      "description": "Menghubungkan situs ke Claude lewat MCP untuk membaca artikel, membuat draft dan mengunggah gambar. Tidak bisa menerbitkan atau menghapus."
     }
   ]
 }
